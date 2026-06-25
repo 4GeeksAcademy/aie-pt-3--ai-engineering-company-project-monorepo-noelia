@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplicacion | TrackFlow Logistics</title>
+    <meta
+      name="description"
+      content="Formulario de aplicacion de TrackFlow para empresas que buscan optimizar operaciones de ultima milla y fulfillment."
+    />
+    <meta name="robots" content="index, follow" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                ink: "#0B1F3A",
+                sea: "#117A8B",
+                sun: "#F2A900",
+                cloud: "#EAF2F8"
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Formulario de aplicacion de TrackFlow",
+        "description": "Pagina para solicitar servicios de TrackFlow Logistics.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TrackFlow Logistics",
+          "url": "https://trackflow-logistics.example"
+        },
+        "about": {
+          "@type": "Organization",
+          "name": "TrackFlow Logistics",
+          "areaServed": ["MX", "ES"]
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-brand-cloud text-slate-800 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-ink"
+      >Saltar al contenido principal</a
+    >
+
+    <header class="bg-brand-ink text-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+        <a href="index.html" class="text-lg font-black tracking-wide">TrackFlow</a>
+        <nav aria-label="Navegacion secundaria">
+          <a
+            href="index.html"
+            class="rounded-md border border-white/25 px-4 py-2 text-sm font-medium transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >Volver a inicio</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <section class="mb-8">
+        <h1 class="text-3xl font-black text-brand-ink sm:text-4xl">Formulario de aplicacion</h1>
+        <p class="mt-3 max-w-2xl text-slate-600">
+          Completa la informacion para evaluar tus necesidades de ultima milla y almacen. Todos los campos son obligatorios.
+        </p>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-lg sm:p-8">
+        <form id="applicationForm" class="space-y-8" novalidate aria-describedby="formHelp formStatus">
+          <p id="formHelp" class="text-sm text-slate-600">Revisaremos tu solicitud y te contactaremos con una propuesta inicial.</p>
+
+          <fieldset class="space-y-5">
+            <legend class="text-lg font-bold text-brand-ink">Datos personales</legend>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="fullName">Nombre completo</label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="fullNameError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="email">Correo electronico</label>
+                <input id="email" name="email" type="email" autocomplete="email" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="emailError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="phone">Telefono de contacto</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="phoneError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="role">Cargo</label>
+                <input id="role" name="role" type="text" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="roleError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-5">
+            <legend class="text-lg font-bold text-brand-ink">Datos de negocio y operacion</legend>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="companyName">Empresa</label>
+                <input id="companyName" name="companyName" type="text" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="companyNameError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="country">Pais de operacion principal</label>
+                <select id="country" name="country" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30">
+                  <option value="">Selecciona una opcion</option>
+                  <option value="MX">Mexico</option>
+                  <option value="ES">Espana</option>
+                </select>
+                <p id="countryError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="monthlyParcels">Volumen mensual de paquetes</label>
+                <input id="monthlyParcels" name="monthlyParcels" type="number" min="1" step="1" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30" />
+                <p id="monthlyParcelsError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="serviceLevel">Nivel de servicio requerido</label>
+                <select id="serviceLevel" name="serviceLevel" class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30">
+                  <option value="">Selecciona una opcion</option>
+                  <option value="same_day">Entrega el mismo dia</option>
+                  <option value="next_day">Entrega al dia siguiente</option>
+                  <option value="scheduled">Ventanas programadas</option>
+                </select>
+                <p id="serviceLevelError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+              </div>
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-semibold" for="operationNeeds">Necesidades especificas de operacion</label>
+              <textarea
+                id="operationNeeds"
+                name="operationNeeds"
+                rows="4"
+                class="w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-sea focus:outline-none focus:ring-2 focus:ring-brand-sea/30"
+                aria-describedby="operationNeedsHint"
+              ></textarea>
+              <p id="operationNeedsHint" class="mt-1 text-xs text-slate-500">Ejemplo: reducir intentos fallidos, mejorar ETA, optimizar pick-pack o gestionar devoluciones.</p>
+              <p id="operationNeedsError" class="mt-1 min-h-5 text-sm text-red-700" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p id="formStatus" class="min-h-6 text-sm font-medium" aria-live="polite"></p>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center rounded-md bg-brand-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-sea focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink"
+            >
+              Enviar aplicacion
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 py-8 text-sm text-slate-300">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <p>TrackFlow Logistics | Soluciones profesionales de ultima milla y almacen.</p>
+        <p>&copy; 2026 TrackFlow.</p>
+      </div>
+    </footer>
+
+    <script src="./form-validation.js"></script>
+  </body>
+</html>
