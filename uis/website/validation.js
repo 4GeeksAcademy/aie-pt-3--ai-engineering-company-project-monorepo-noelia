@@ -111,32 +111,34 @@ Object.keys(fields).forEach((fieldName) => {
   });
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  let firstInvalidInput = null;
-  let formIsValid = true;
+    let firstInvalidInput = null;
+    let formIsValid = true;
 
-  Object.keys(fields).forEach((fieldName) => {
-    const isFieldValid = validateField(fieldName);
-    if (!isFieldValid && !firstInvalidInput) {
-      firstInvalidInput = fields[fieldName].input;
+    Object.keys(fields).forEach((fieldName) => {
+      const isFieldValid = validateField(fieldName);
+      if (!isFieldValid && !firstInvalidInput) {
+        firstInvalidInput = fields[fieldName].input;
+      }
+      formIsValid = formIsValid && isFieldValid;
+    });
+
+    if (!formIsValid) {
+      statusMessage.textContent = "Hay errores en el formulario. Revisa los campos marcados para continuar.";
+      statusMessage.className = "min-h-6 text-sm font-medium text-red-700";
+      if (firstInvalidInput) firstInvalidInput.focus();
+      return;
     }
-    formIsValid = formIsValid && isFieldValid;
+
+    statusMessage.textContent = "Aplicacion enviada correctamente. Nuestro equipo te contactara pronto.";
+    statusMessage.className = "min-h-6 text-sm font-medium text-emerald-700";
+    form.reset();
+
+    Object.keys(fields).forEach((fieldName) => {
+      setFieldState(fields[fieldName], "");
+    });
   });
-
-  if (!formIsValid) {
-    statusMessage.textContent = "Hay errores en el formulario. Revisa los campos marcados para continuar.";
-    statusMessage.className = "min-h-6 text-sm font-medium text-red-700";
-    if (firstInvalidInput) firstInvalidInput.focus();
-    return;
-  }
-
-  statusMessage.textContent = "Aplicacion enviada correctamente. Nuestro equipo te contactara pronto.";
-  statusMessage.className = "min-h-6 text-sm font-medium text-emerald-700";
-  form.reset();
-
-  Object.keys(fields).forEach((fieldName) => {
-    setFieldState(fields[fieldName], "");
-  });
-});
+}
